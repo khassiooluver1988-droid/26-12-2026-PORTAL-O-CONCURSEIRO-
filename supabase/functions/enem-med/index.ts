@@ -1,0 +1,39 @@
+import { BANK } from "./bank.ts";
+const bank = BANK;
+const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"GET, POST, OPTIONS"};
+const json = (obj, status=200) => new Response(JSON.stringify(obj),{status,headers:{...cors,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
+const counts = {1:{"Linguagens":40,"Humanas":45},2:{"Natureza":45,"Matemática":45}};
+function shuffle(arr) { const a=[...arr]; for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a; }
+function plan(day,lang) { if(day===1&&["Inglês","Espanhol"].includes(lang))return [[lang,5],...Object.entries(counts[1])];if(day===2)return Object.entries(counts[2]);return null; }
+function select(area,n){return shuffle(bank[area].map((q,i)=>({id:area+":"+i,k:area,q:q.q,options:shuffle(q.a)}))).slice(0,n);}
+Deno.serve(async (req) => {
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
+  if(req.method==="GET")return json({service:"enem-med",status:"ok",version:"1.0.0",mode:"experimental",days:[1,2],questionsPerDay:90});
+  if(req.method!=="POST")return json({error:"Método inválido."},405);
+  try {
+    const raw=await req.text(); if(raw.length>45000)return json({error:"Solicitação muito longa."},413);
+    const body=JSON.parse(raw);
+    const day=body.day,lang=body.lang,areas=plan(day,lang);
+    if(!areas)return json({error:"Dia ou idioma inválido."},400);
+    if(body.action==="start")return json({day,durationMinutes:day===1?330:300,questions:areas.flatMap(([area,n])=>select(area,n))});
+    if(body.action==="grade"){
+      if(!Array.isArray(body.responses)||body.responses.length!==90)return json({error:"Envie as 90 respostas."},400);
+      const seen=new Set(), remaining=new Map(areas), results=[],stats={};let score=0;
+      for(const row of body.responses){
+        if(!row||typeof row.id!=="string"||seen.has(row.id))return json({error:"Questão inválida ou duplicada."},400);
+        const match=/^([^:]+):(0|[1-9][0-9]*)$/.exec(row.id);
+        if(!match)return json({error:"Identificador inválido."},400);
+        const [,area,idx]=match, q=bank[area]?.[Number(idx)];
+        if(!remaining.has(area)||remaining.get(area)<=0||!q||(row.answer!==null&&!q.a.includes(row.answer)))return json({error:"Questão ou resposta inválida."},400);
+        seen.add(row.id);remaining.set(area,remaining.get(area)-1);
+        const correct=q.a[0],ok=row.answer===correct,group=["Inglês","Espanhol"].includes(area)?"Linguagens":area;
+        if(ok)score++;
+        stats[group]??=[0,0];stats[group][0]+=Number(ok);stats[group][1]++;
+        results.push({id:row.id,correct,explanation:q.e});
+      }
+      if([...remaining.values()].some(n=>n!==0))return json({error:"Distribuição de questões inválida."},400);
+      return json({score,total:90,stats,results});
+    }
+    return json({error:"Ação inválida."},400);
+  }catch{return json({error:"Solicitação inválida."},400);}
+});
