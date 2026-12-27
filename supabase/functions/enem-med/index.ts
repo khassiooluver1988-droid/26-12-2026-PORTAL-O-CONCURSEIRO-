@@ -20,6 +20,16 @@ async function hashToken(token){
 }
 async function findOrder(hash){return (await db(TABLE+"?access_hash=eq."+hash+"&select=id,status,payment_reference,amount_cents&limit=1"))[0]??null;}
 const state=o=>({orderId:o.id,status:o.status,amountCents:o.amount_cents});
+async function accountOrder(token){
+ if(typeof token!=="string" || !token || token.length>12000)return null;
+ const response=await fetch(API_BASE+"/auth/v1/user",{headers:{apikey:Deno.env.get("SUPABASE_ANON_KEY"),Authorization:"Bearer "+token}});
+ if(response.status===401||response.status===403)return null;
+ if(!response.ok)throw Error("Auth unavailable");
+ const user=await response.json();
+ if(!user.email_confirmed_at||!user.email||user.is_anonymous)return null;
+ const address=encodeURIComponent(user.email.trim().toLowerCase());
+ return (await db(TABLE+"?email=eq."+address+"&status=eq.paid&amount_cents=eq.499&select=id,status,amount_cents&limit=1"))[0]??null;
+}
 async function checkoutAction(body){
  const hash=await hashToken(body.accessCode);
  if(!hash)return json({error:"Código de acesso inválido."},401);
@@ -53,16 +63,19 @@ async function checkoutAction(body){
 
 Deno.serve(async (req) => {
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
-  if(req.method==="GET")return json({service:"enem-med",status:"ok",version:"2.0.0",mode:"experimental",days:[1,2],questionsPerDay:90});
+  if(req.method==="GET")return json({service:"enem-med",status:"ok",version:"2.1.0",mode:"experimental",days:[1,2],questionsPerDay:90});
   if(req.method!=="POST")return json({error:"Método inválido."},405);
   try {
     const raw=await req.text(); if(raw.length>45000)return json({error:"Solicitação muito longa."},413);
     const body=JSON.parse(raw);
+    if(body.action==="account-status"){
+      const account=await accountOrder(body.accountToken);
+      return account?json(state(account)):json({error:"Não encontramos pagamento confirmado para esta conta. Confira o e-mail do pedido."},403);
+    }
     if(["create-order","payment-status","submit-payment"].includes(body.action))return await checkoutAction(body);
     if(!["start","grade"].includes(body.action))return json({error:"Ação inválida."},400);
     const hash=await hashToken(body.accessCode);
-    if(!hash)return json({error:"Pagamento necessário."},402);
-    const order=await findOrder(hash);
+    const order=body.accountToken?await accountOrder(body.accountToken):hash?await findOrder(hash):null;
     if(order?.status!=="paid")return json({error:"Pagamento ainda não confirmado."},402);
     const day=body.day,lang=body.lang,areas=plan(day,lang);
     if(!areas)return json({error:"Dia ou idioma inválido."},400);
