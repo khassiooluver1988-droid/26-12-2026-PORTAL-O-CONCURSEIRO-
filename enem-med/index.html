@@ -28,7 +28,7 @@
  <p class="lead">Simule os dois dias de prova com cronômetro, 180 questões e uma proposta de redação. Ao terminar, confira o gabarito comentado, entenda cada erro e descubra o que revisar para melhorar sua nota.</p>
  <p class="price-label">Simulador · <s style="opacity:.8">R$ 39,99</s> <strong>R$ 4,99</strong> · Pagamento único e acesso vitalício</p>
  <div class="choices">
-  <a class="primary manual" href="../Manual_Redacao_Nota_1000_O_Concurseiro.pdf?v=02" download="Manual_Redacao_Nota_1000_O_Concurseiro.pdf">Baixar e-book grátis — Manual de Redação Nota 1000</a>
+  <a class="primary manual" href="#ebook">Baixar e-book grátis — Manual de Redação Nota 1000</a>
   <button class="primary" id="buy" type="button">Conhecer simulador ENEM MED</button>
  </div>
   
@@ -75,8 +75,34 @@
 <label id="prefRow"><input type="checkbox" id="pref">Salvar meu acesso neste dispositivo</label>
 <p id="deviceNote" role="status"></p>
 <details><summary>Guardar meu código de recuperação</summary><p>Guarde este código em local seguro. Se trocar de navegador ou limpar os dados, use “Já tenho um pedido ou acesso”. Não compartilhe o código.</p><p style="overflow-wrap:anywhere" id="myCode"></p></details>
-<a class="manualLink" href="../Manual_Redacao_Nota_1000_O_Concurseiro.pdf?v=02" download>Baixar e-book grátis — Manual de Redação Nota 1000</a>
-<p><button type="button" id="leave">Sair deste dispositivo</button></p></section><p id="status" role="status" aria-live="polite"></p><section id="exam" hidden><div class="row"><strong id="area"></strong><strong id="clock"></strong></div><p id="count"></p><h2 id="question"></h2><div id="opts"></div><button onclick="go(-1)">Anterior</button><button onclick="go(1)">Próxima</button><button onclick="finish(false)">Entregar prova</button><details><summary>Cartão de respostas</summary><div id="nav"></div></details><div id="essay" hidden><h3>Redação</h3><p>Tema: Desafios para democratizar o acesso à prevenção em saúde no Brasil.</p><p>Produza um texto dissertativo-argumentativo com proposta de intervenção que respeite os direitos humanos. A redação não recebe nota automática.</p><textarea id="writing" placeholder="Escreva sua redação aqui"></textarea></div></section><section id="result" hidden></section></main><footer>ENEM MED · Programado e estruturado por Khassio Silva · Estatísticas anônimas de navegação</footer><script>const API="https://hqfsgknxyfocifhpcjon.supabase.co/functions/v1/enem-med", API_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxZnNna254eWZvY2lmaHBjam9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMTM3NzUsImV4cCI6MjExMzg4OTc3NX0.-8ouDUMUA8vBaQiWR5zGqRYA31-9nE4MlCa4LbwvANc";
+<a class="manualLink" href="#ebook">Baixar e-book grátis — Manual de Redação Nota 1000</a>
+<p><button type="button" id="leave">Sair deste dispositivo</button></p></section><p id="status" role="status" aria-live="polite"></p><section id="exam" hidden><div class="row"><strong id="area"></strong><strong id="clock"></strong></div><p id="count"></p><h2 id="question"></h2><div id="opts"></div><button onclick="go(-1)">Anterior</button><button onclick="go(1)">Próxima</button><button onclick="finish(false)">Entregar prova</button><details><summary>Cartão de respostas</summary><div id="nav"></div></details><div id="essay" hidden><h3>Redação</h3><p>Tema: Desafios para democratizar o acesso à prevenção em saúde no Brasil.</p><p>Produza um texto dissertativo-argumentativo com proposta de intervenção que respeite os direitos humanos. A redação não recebe nota automática.</p><textarea id="writing" placeholder="Escreva sua redação aqui"></textarea></div></section><section id="result" hidden></section></main><footer>ENEM MED · Programado e estruturado por Khassio Silva · Estatísticas anônimas de navegação</footer><style>
+#bookGate{box-sizing:border-box;background:white;color:#102c49;border:none;border-radius:18px;padding:24px;width:min(440px,94vw);max-height:92dvh;overflow:auto;box-shadow:0 18px 70px #08182f50}
+#bookGate::backdrop{background:#051d39bc}
+#bookGate h2{font-size:25px;margin:8px 0;line-height:1.15}
+#bookGate small{font-weight:800;color:#135690;letter-spacing:1px}
+#bookGate label{display:block;font-weight:650;margin-top:12px}
+#bookGate input{background:#f7faff;display:block;width:100%;box-sizing:border-box;border-radius:9px;border:1px solid #98afc6;padding:12px;font:16px system-ui;color:#102c49;margin-top:4px}
+#bookGate p{font-size:14px;line-height:1.4;margin:10px 0}
+#bookGate .primary{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#ffcb34;color:#092744;margin:14px 0 0;padding:14px;border-radius:10px;font-weight:800}
+#bookGate button:disabled{opacity:.65}
+#bookGate #bookClose{float:right;margin:0;padding:3px 8px;background:transparent;color:#102c49;font-size:23px;border:0}
+#bookError{color:#a1222d;font-weight:650}
+</style>
+<dialog id="bookGate" aria-labelledby="bookTitle">
+<button type="button" id="bookClose" aria-label="Fechar cadastro">×</button>
+<small>E-BOOK GRÁTIS</small><h2 id="bookTitle">Manual de Redação Nota 1000</h2>
+<form id="bookForm">
+<p>Preencha seus dados para baixar o PDF de 16 páginas. Você não precisa comprar o simulador.</p>
+<label>Nome completo<input id="bookName" autocomplete="name" required minlength="2" maxlength="120"></label>
+<label>E-mail<input id="bookEmail" autocomplete="email" type="email" required maxlength="254"></label>
+<label>Telefone com DDD<input id="bookPhone" autocomplete="tel" type="tel" inputmode="tel" placeholder="(86) 99999-9999" required maxlength="24"></label>
+<p>Ao enviar, você cadastra seus dados na lista de contatos do Portal O Concurseiro para receber o e-book.</p>
+<p role="alert" id="bookError"></p>
+<button class="primary" id="bookSend" type="submit">Enviar e baixar grátis</button>
+</form>
+<div id="bookReady" hidden><p role="status">Cadastro confirmado! Se o download não começar, toque no botão abaixo.</p><a id="bookDownload" class="primary" download="Manual_Redacao_Nota_1000_O_Concurseiro.pdf">Baixar e-book em PDF</a></div>
+</dialog><script>const API="https://hqfsgknxyfocifhpcjon.supabase.co/functions/v1/enem-med", API_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxZnNna254eWZvY2lmaHBjam9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMTM3NzUsImV4cCI6MjExMzg4OTc3NX0.-8ouDUMUA8vBaQiWR5zGqRYA31-9nE4MlCa4LbwvANc";
 const $=id=>document.getElementById(id);
 let qs=[],answers=[],idx=0,day=0,lang="",end=0,timer,busy=false,locked=false;
 async function request(payload){
@@ -279,7 +305,33 @@ function trackEvent(event,token){
  try{fetch(API.replace(/enem-med$/,"enem-med-analytics"),{method:"POST",headers:{"Content-Type":"application/json","apikey":API_KEY,...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({action:"event",event,...(event==="access"?{}:{visitor:analyticsVisitor})}),keepalive:true}).catch(()=>{});}catch{}
 }
 trackEvent("visit");
-document.querySelectorAll('a.manual,a.manualLink').forEach(el=>el.addEventListener("click",()=>trackEvent("ebook")));
+(()=>{
+const gate=$("bookGate"),form=$("bookForm"),send=$("bookSend"),error=$("bookError"),file=$("bookDownload");
+function openBook(){if(!gate.open)gate.showModal()}
+document.querySelectorAll('a.manual,a.manualLink').forEach(link=>link.addEventListener('click',ev=>{ev.preventDefault();openBook()}));
+$("bookClose").onclick=()=>gate.close();
+gate.addEventListener("close",()=>{if(location.hash==="#ebook")history.replaceState(null,"",location.pathname+location.search)});
+window.addEventListener("hashchange",()=>{if(location.hash==="#ebook")openBook()});
+if(location.hash==="#ebook")openBook();
+form.onsubmit=async ev=>{
+ ev.preventDefault();if(send.disabled)return;
+ const nome=$("bookName").value.trim(),email=$("bookEmail").value.trim(),phone=$("bookPhone").value.trim();
+ let tel=phone.replace(/\D/g,"");if(/^55\d{10,11}$/.test(tel))tel=tel.slice(2);
+ if(nome.length<2){error.textContent="Informe seu nome.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){error.textContent="Confira o e-mail informado.";return}
+ if(!/^[0-9()+ .-]+$/.test(phone)||!/^[1-9]\d{9,10}$/.test(tel)){error.textContent="Informe um telefone com DDD e 10 ou 11 dígitos.";return}
+ error.textContent="";send.disabled=true;send.textContent="Salvando cadastro…";
+ try{
+ const response=await fetch(new URL("/rest/v1/rpc/cadastrar_ebook_enem_med",API),{method:"POST",headers:{"Content-Type":"application/json",apikey:API_KEY,Authorization:"Bearer "+API_KEY},body:JSON.stringify({p_nome:nome,p_email:email,p_telefone:tel}),signal:AbortSignal.timeout(20000)});
+ if(!response.ok||await response.json()!==true)throw Error();
+ form.reset();form.hidden=true;$("bookReady").hidden=false;
+ file.href="../Manual_Redacao_Nota_1000_O_Concurseiro.pdf?v=02";
+ if(gate.open){file.focus();file.click()}
+ }catch{error.textContent="Não foi possível confirmar o cadastro. Confira a conexão e tente novamente."}
+ finally{send.disabled=false;send.textContent="Enviar e baixar grátis"}
+};
+file.addEventListener("click",()=>trackEvent("ebook"));
+})();
 
 // Return from the checkout. Server independently verifies the transaction.
 const params=new URLSearchParams(location.search);
